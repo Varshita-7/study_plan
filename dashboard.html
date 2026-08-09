@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPlanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div>SP</div>
+            <span>StudyPlanner</span>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="subjects">
+                <span>📚</span> Subjects
+            </button>
+
+            <button class="nav-btn" data-page="tasks">
+                <span>✓</span> Tasks
+            </button>
+
+            <button class="nav-btn" data-page="schedule">
+                <span>▣</span> Schedule
+            </button>
+
+            <button class="nav-btn" data-page="progress">
+                <span>◔</span> Progress
+            </button>
+
+            <button class="nav-btn" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            ↪ Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Your study overview</p>
+            </div>
+
+            <div class="header-right">
+                <span id="currentDate"></span>
+                <div class="profile">👤</div>
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="page active-page" id="dashboardPage">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">📚</div>
+                    <div>
+                        <p>Subjects</p>
+                        <h2 id="subjectCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">○</div>
+                    <div>
+                        <p>Pending</p>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">↗</div>
+                    <div>
+                        <p>Progress</p>
+                        <h2 id="progressValue">0%</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="welcome-card">
+
+                <div>
+                    <span class="small-label">YOUR STUDY SPACE</span>
+
+                    <h2 id="dashboardGreeting">
+                        Start your study journey.
+                    </h2>
+
+                    <p>
+                        Organize subjects, manage tasks and plan
+                        your study sessions from one place.
+                    </p>
+
+                    <button class="primary-btn" onclick="openPage('subjects')">
+                        Get Started
+                    </button>
+                </div>
+
+                <div class="welcome-art">📖</div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Tasks</h2>
+                            <p>Your latest tasks</p>
+                        </div>
+
+                        <button class="add-btn" onclick="openPage('tasks')">
+                            View All
+                        </button>
+                    </div>
+
+                    <div id="dashboardTasks"></div>
+                </div>
+
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Upcoming Schedule</h2>
+                            <p>Your planned sessions</p>
+                        </div>
+
+                        <button class="add-btn" onclick="openPage('schedule')">
+                            View All
+                        </button>
+                    </div>
+
+                    <div id="dashboardSchedule"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SUBJECTS ================= -->
+
+        <section class="page" id="subjectsPage">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Manage the subjects you are studying.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal('subjectModal')">
+                    + Add Subject
+                </button>
+
+            </div>
+
+            <div id="subjectsList" class="items-grid"></div>
+
+        </section>
+
+
+        <!-- ================= TASKS ================= -->
+
+        <section class="page" id="tasksPage">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Create and manage your study tasks.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal('taskModal')">
+                    + Add Task
+                </button>
+
+            </div>
+
+            <div class="task-list" id="tasksList"></div>
+
+        </section>
+
+
+        <!-- ================= SCHEDULE ================= -->
+
+        <section class="page" id="schedulePage">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Study Schedule</h2>
+                    <p>Plan your upcoming study sessions.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal('scheduleModal')">
+                    + Add Session
+                </button>
+
+            </div>
+
+            <div class="schedule-list" id="scheduleList"></div>
+
+        </section>
+
+
+        <!-- ================= PROGRESS ================= -->
+
+        <section class="page" id="progressPage">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Progress Overview</h2>
+                    <p>Track how much of your work is completed.</p>
+                </div>
+
+            </div>
+
+            <div class="progress-layout">
+
+                <div class="progress-card-large">
+
+                    <div class="progress-circle-large" id="largeProgressCircle">
+                        <span id="largeProgress">0%</span>
+                    </div>
+
+                    <h2 id="progressMessage">Ready to start?</h2>
+
+                    <p>
+                        Complete your tasks to improve your progress.
+                    </p>
+
+                </div>
+
+
+                <div class="progress-details">
+
+                    <div>
+                        <span>Total Tasks</span>
+                        <strong id="totalProgressTasks">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Completed</span>
+                        <strong id="progressCompleted">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Pending</span>
+                        <strong id="progressPending">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="page" id="settingsPage">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your StudyPlanner account.</p>
+                </div>
+
+            </div>
+
+            <div class="settings-card">
+
+                <h3>Profile</h3>
+
+                <label>Name</label>
+                <input id="settingsName" type="text">
+
+                <label>Email</label>
+                <input id="settingsEmail" type="email">
+
+                <button class="primary-btn" onclick="saveSettings()">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= SUBJECT MODAL ================= -->
+
+<div class="modal" id="subjectModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Add Subject</h2>
+            <button onclick="closeModal('subjectModal')">×</button>
+        </div>
+
+        <label>Subject Name</label>
+        <input id="subjectName" placeholder="Example: Web Development">
+
+        <label>Description</label>
+        <input id="subjectDescription" placeholder="Short description">
+
+        <button class="primary-btn full" onclick="saveSubject()">
+            Add Subject
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TASK MODAL ================= -->
+
+<div class="modal" id="taskModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Add Task</h2>
+            <button onclick="closeModal('taskModal')">×</button>
+        </div>
+
+        <label>Task Name</label>
+        <input id="taskName" placeholder="Example: Complete SQL assignment">
+
+        <label>Subject</label>
+        <select id="taskSubject">
+            <option value="">Select subject</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" id="taskDate">
+
+        <label>Time</label>
+        <input type="time" id="taskTime">
+
+        <button class="primary-btn full" onclick="saveTask()">
+            Add Task
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SCHEDULE MODAL ================= -->
+
+<div class="modal" id="scheduleModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Add Study Session</h2>
+            <button onclick="closeModal('scheduleModal')">×</button>
+        </div>
+
+        <label>Subject</label>
+        <select id="scheduleSubject">
+            <option value="">Select subject</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" id="scheduleDate">
+
+        <label>Start Time</label>
+        <input type="time" id="startTime">
+
+        <label>End Time</label>
+        <input type="time" id="endTime">
+
+        <button class="primary-btn full" onclick="saveSession()">
+            Add Session
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

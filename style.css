@@ -1,0 +1,700 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f6f7fb;
+    color: #20202d;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #6241d8;
+}
+
+
+/* ================= LOGIN ================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #5429d0, #3678e8);
+    padding: 20px;
+}
+
+.auth-container {
+    width: 400px;
+}
+
+.auth-brand {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    background: white;
+    color: #5429d0;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    font-weight: bold;
+}
+
+.auth-brand h1 {
+    margin-top: 10px;
+}
+
+.auth-brand p {
+    margin-top: 5px;
+    opacity: .85;
+}
+
+.auth-card {
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #0003;
+}
+
+.auth-card h2 {
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.auth-card label,
+.modal-box label,
+.settings-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #5429d0, #3678e8);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+}
+
+.full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #777;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-switch span {
+    color: #5429d0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ================= APP ================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #5429d0, #3d47c8);
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo div {
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: #5429d0;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+}
+
+.nav-btn span {
+    display: inline-block;
+    width: 25px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #ffffff22;
+}
+
+.logout-btn {
+    margin-top: auto;
+    padding: 13px;
+    border-radius: 9px;
+    color: white;
+    background: #ffffff18;
+}
+
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.header p {
+    color: #888;
+    margin-top: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #777;
+}
+
+.profile {
+    width: 40px;
+    height: 40px;
+    background: #eeeaff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+}
+
+.page.active-page {
+    display: block;
+}
+
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 4px 18px #2221;
+}
+
+.stat-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin-top: 5px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.purple {
+    background: #eeeaff;
+}
+
+.green {
+    background: #e5f8ed;
+}
+
+.orange {
+    background: #fff0dd;
+}
+
+.blue {
+    background: #e7efff;
+}
+
+
+/* WELCOME */
+
+.welcome-card {
+    margin-top: 20px;
+    background: linear-gradient(110deg, #eee9ff, #eaf3ff);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.small-label {
+    color: #5429d0;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.welcome-card h2 {
+    margin: 10px 0;
+    font-size: 25px;
+}
+
+.welcome-card p {
+    color: #666;
+    max-width: 650px;
+    line-height: 1.5;
+}
+
+.welcome-card button {
+    margin-top: 18px;
+}
+
+.welcome-art {
+    font-size: 75px;
+}
+
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+
+/* PANEL */
+
+.panel {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 250px;
+    box-shadow: 0 4px 18px #2221;
+}
+
+.panel-header,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h2,
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.panel-header p,
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.add-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #eeeaff;
+    color: #5429d0;
+    font-weight: bold;
+}
+
+
+/* EMPTY */
+
+.empty {
+    text-align: center;
+    padding: 55px 10px;
+    color: #999;
+}
+
+.empty-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+
+/* SUBJECTS */
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.subject-card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 18px #2221;
+    border: 1px solid #eee;
+}
+
+.subject-icon {
+    width: 45px;
+    height: 45px;
+    background: #eeeaff;
+    color: #5429d0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.subject-card h3 {
+    margin-bottom: 7px;
+}
+
+.subject-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.small-btn {
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #f1f1f5;
+}
+
+.delete-btn {
+    color: #d9534f;
+}
+
+
+/* TASKS */
+
+.task-list,
+.schedule-list {
+    margin-top: 20px;
+}
+
+.task-item,
+.schedule-item {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eee;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-left input {
+    width: 18px;
+    height: 18px;
+}
+
+.task-completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.item-info small {
+    display: block;
+    color: #888;
+    margin-top: 5px;
+}
+
+
+/* SCHEDULE */
+
+.schedule-item {
+    border-left: 4px solid #5429d0;
+}
+
+.schedule-date {
+    font-weight: bold;
+    color: #5429d0;
+}
+
+
+/* PROGRESS */
+
+.progress-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.progress-card-large,
+.progress-details {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #2221;
+    text-align: center;
+}
+
+.progress-circle-large {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(#5429d0 0deg, #eee 0deg);
+    margin: 10px auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.progress-circle-large::before {
+    content: "";
+    width: 140px;
+    height: 140px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.progress-circle-large span {
+    position: relative;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.progress-details {
+    text-align: left;
+}
+
+.progress-details div {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.progress-details span {
+    color: #777;
+}
+
+
+/* SETTINGS */
+
+.settings-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-top: 25px;
+    max-width: 600px;
+    box-shadow: 0 4px 18px #2221;
+}
+
+.settings-card .primary-btn {
+    margin-top: 20px;
+}
+
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0006;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px #0004;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-header button {
+    background: none;
+    font-size: 25px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 950px) {
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .logo span,
+    .nav-btn {
+        font-size: 0;
+    }
+
+    .nav-btn span {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .items-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .header-right span {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid,
+    .progress-layout,
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
